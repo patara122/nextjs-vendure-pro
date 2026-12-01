@@ -15,11 +15,15 @@ export function NavbarLink({href, ...rest}: ComponentProps<typeof Link>) {
     const isActive = pathname === href;
 
     return (
-        <NavigationMenuLink render={<Link
+        <NavigationMenuLink
+            className="md:text-lg"
+            render={<Link
                 aria-current={isActive ? 'page' : undefined}
-                className={cn(navigationMenuTriggerStyle(), 'bg-transparent')}
+                className={cn(navigationMenuTriggerStyle(), 'bg-transparent h-9 py-1 md:text-lg')}
                 href={href}
                 {...rest}
-            />} active={isActive} />
+            />}
+            active={isActive}
+        />
     );
 }

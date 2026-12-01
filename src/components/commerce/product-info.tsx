@@ -213,6 +213,24 @@ export function ProductInfo({ product, searchParams, currencyCode }: ProductInfo
         <div className="space-y-6">
             {/* Product Title & Price */}
             <div className="space-y-2">
+                {/* SKU & Custom Metadata */}
+                {selectedVariant && (
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+                        <span>{t('sku', { sku: selectedVariant.sku })}</span>
+                        {selectedVariant.customFields?.SupplierSKU && (
+                            <>
+                                <span aria-hidden="true" className="text-border">|</span>
+                                <span>{t('supplierCode', { code: selectedVariant.customFields.SupplierSKU })}</span>
+                            </>
+                        )}
+                        {selectedVariant.customFields?.Barcode && (
+                            <>
+                                <span aria-hidden="true" className="text-border">|</span>
+                                <span>{t('barcode', { barcode: selectedVariant.customFields.Barcode })}</span>
+                            </>
+                        )}
+                    </div>
+                )}
                 <h1 className="text-3xl md:text-4xl font-bold tracking-tight">{product.name}</h1>
                 {selectedVariant && (
                     <p className="text-2xl md:text-3xl text-muted-foreground font-semibold mt-3">
@@ -221,7 +239,7 @@ export function ProductInfo({ product, searchParams, currencyCode }: ProductInfo
                 )}
             </div>
 
-            <Separator />
+            {/* <Separator /> */}
 
 
             {/* Option Groups */}
@@ -267,12 +285,13 @@ export function ProductInfo({ product, searchParams, currencyCode }: ProductInfo
                 </div>
             )}
 
-            <Separator />
+            {/* <Separator /> */}
 
             {/* Product Description */}
-            <div className="prose prose-sm max-w-none text-muted-foreground">
-                <div dangerouslySetInnerHTML={{ __html: product.description }} />
-            </div>
+            <div
+                className="product-description text-base leading-relaxed text-foreground space-y-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1"
+                dangerouslySetInnerHTML={{ __html: product.description }}
+            />
 
             {/* Stock Status */}
             {/* {selectedVariant && (
@@ -318,19 +337,6 @@ export function ProductInfo({ product, searchParams, currencyCode }: ProductInfo
                     )}
                 </Button>
             </div> */}
-
-            {/* SKU & Custom Metadata */}
-            {selectedVariant && (
-                <div className="space-y-1 text-xs text-muted-foreground">
-                    <div>{t('sku', { sku: selectedVariant.sku })}</div>
-                    {selectedVariant.customFields?.SupplierSKU && (
-                        <div>{t('supplierCode', { code: selectedVariant.customFields.SupplierSKU })}</div>
-                    )}
-                    {selectedVariant.customFields?.Barcode && (
-                        <div>{t('barcode', { barcode: selectedVariant.customFields.Barcode })}</div>
-                    )}
-                </div>
-            )}
 
             {/* Custom fields: Datasheet & ProductVideo */}
             {((product.customFields?.Datasheet && product.customFields.Datasheet.length > 0) ||

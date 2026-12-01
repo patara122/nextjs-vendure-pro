@@ -140,3 +140,71 @@
 .animate-fade-up {
   animation: fade-up 0.4s ease-out both;
 }
+
+.product-description {
+  font-size: 1rem;
+  line-height: 1.625;
+  color: var(--foreground);
+}
+
+.product-description > * + * {
+  margin-top: 0.75rem;
+}
+
+.product-description ul {
+  list-style-type: disc;
+  list-style-position: outside;
+  padding-left: 1.25rem;
+}
+
+.product-description ul > li + li,
+.product-description ol > li + li {
+  margin-top: 0.25rem;
+}
+
+.product-description ul ul {
+  list-style-type: circle;
+  margin-top: 0.25rem;
+}
+
+.product-description ol {
+  list-style-type: decimal;
+  list-style-position: outside;
+  padding-left: 1.25rem;
+}
+
+.product-description li > p {
+  margin: 0;
+}
+
+.product-description h1,
+.product-description h2,
+.product-description h3,
+.product-description h4 {
+  font-weight: 600;
+  color: var(--foreground);
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.product-description strong,
+.product-description b {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.product-description a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.product-description a:hover {
+  opacity: 0.8;
+}
+
+.product-description blockquote {
+  border-left: 2px solid var(--border);
+  padding-left: 1rem;
+  font-style: italic;
+}

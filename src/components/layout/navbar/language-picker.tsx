@@ -24,18 +24,19 @@ export function LanguagePicker() {
 
     return (
         <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="ghost" size="sm" className="gap-1.5" />}>
-                <Globe className="size-4" />
+            <DropdownMenuTrigger render={<Button variant="ghost" size="sm" className="gap-1.5 h-9 md:text-lg" />}>
+                <Globe className="size-4 md:size-5" />
                 <span>{localeNames[locale as keyof typeof localeNames] ?? locale.toUpperCase()}</span>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
                 {routing.locales.map((loc) => (
                     <DropdownMenuItem
                         key={loc}
+                        className="md:text-lg"
                         onClick={() => handleLocaleChange(loc)}
                     >
                         <span>{localeNames[loc] ?? loc.toUpperCase()}</span>
-                        {locale === loc && <span className="ml-auto text-xs">✓</span>}
+                        {locale === loc && <span className="ml-auto text-xs md:text-sm">✓</span>}
                     </DropdownMenuItem>
                 ))}
             </DropdownMenuContent>
