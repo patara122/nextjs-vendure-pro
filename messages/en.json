@@ -2,7 +2,7 @@
   "Navigation": {
     "openMenu": "Open menu",
     "menu": "Menu",
-    "searchProducts": "Search products, sku, barcode, product code, brand",
+    "searchProducts": "Search products, sku, product code, brand",
     "shopAll": "Shop All",
     "collections": "Collections",
     "account": "Account",
@@ -278,7 +278,11 @@
     "resultsFor": "Search results for \"{query}\"",
     "resultsTitle": "Search results for \"{query}\"",
     "metaDescription": "Find products matching \"{query}\" at {siteName}",
-    "metaCatalogDescription": "Search our product catalog at {siteName}"
+    "metaCatalogDescription": "Search our product catalog at {siteName}",
+    "showAll": "Show all",
+    "showAllCount": "Show all ({count})",
+    "noResults": "No products found",
+    "searching": "Searching..."
   },
   "Verify": {
     "invalidLink": "Invalid Verification Link",

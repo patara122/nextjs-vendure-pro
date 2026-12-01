@@ -18,7 +18,7 @@ export function ProductImageCarousel({ images }: ProductImageCarouselProps) {
 
     if (!images || images.length === 0) {
         return (
-            <div className="aspect-square bg-muted rounded-xl flex items-center justify-center">
+            <div className="max-w-lg mx-auto aspect-square bg-muted rounded-xl flex items-center justify-center">
                 <span className="text-muted-foreground">No images available</span>
             </div>
         );
@@ -33,7 +33,7 @@ export function ProductImageCarousel({ images }: ProductImageCarouselProps) {
     };
 
     return (
-        <div className="space-y-4">
+        <div className="space-y-4 max-w-lg mx-auto">
             {/* Main Image */}
             <div className="relative aspect-square bg-muted rounded-xl overflow-hidden group cursor-crosshair">
                 <Image
@@ -41,7 +41,7 @@ export function ProductImageCarousel({ images }: ProductImageCarouselProps) {
                     alt={`Product image ${currentIndex + 1}`}
                     fill
                     className="object-cover hover:scale-105 transition-transform duration-500"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
                     priority={currentIndex === 0}
                 />
 

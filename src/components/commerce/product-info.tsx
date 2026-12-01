@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { addToCart } from '@/app/[locale]/product/[slug]/actions';
 import { toast } from 'sonner';
 import { Price } from '@/components/commerce/price';
+import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
 
 interface ProductInfoProps {
@@ -84,6 +85,17 @@ export function ProductInfo({ product, searchParams, currencyCode }: ProductInfo
     }, [product.optionGroups]);
 
     // Initialize selected options from URL
+    const buildOptionsFromVariantId = (variantId: string | null | undefined) => {
+        if (!variantId) return null;
+        const matchedVariant = product.variants.find((v) => v.id === variantId);
+        if (!matchedVariant) return null;
+        const mapped: Record<string, string> = {};
+        matchedVariant.options.forEach((opt) => {
+            mapped[opt.groupId] = opt.id;
+        });
+        return mapped;
+    };
+
     const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>(() => {
         const initialOptions: Record<string, string> = {};
 
@@ -99,8 +111,40 @@ export function ProductInfo({ product, searchParams, currencyCode }: ProductInfo
             }
         });
 
+        if (
+            Object.keys(initialOptions).length === 0 &&
+            typeof searchParams.variant === 'string'
+        ) {
+            const fromVariant = buildOptionsFromVariantId(searchParams.variant);
+            if (fromVariant) {
+                return fromVariant;
+            }
+        }
+
+        if (Object.keys(initialOptions).length === 0 && product.variants.length === 1) {
+            const fromSingleVariant = buildOptionsFromVariantId(product.variants[0].id);
+            if (fromSingleVariant) {
+                return fromSingleVariant;
+            }
+        }
+
         return initialOptions;
     });
+
+    const urlVariantParam = currentSearchParams.get('variant');
+    const [prevVariantParam, setPrevVariantParam] = useState<string | null>(
+        typeof searchParams.variant === 'string' ? searchParams.variant : null
+    );
+
+    if (urlVariantParam !== prevVariantParam) {
+        setPrevVariantParam(urlVariantParam);
+        if (urlVariantParam) {
+            const fromVariant = buildOptionsFromVariantId(urlVariantParam);
+            if (fromVariant) {
+                setSelectedOptions(fromVariant);
+            }
+        }
+    }
 
     // Find the matching variant based on selected options
     const selectedVariant = useMemo(() => {
@@ -134,6 +178,7 @@ export function ProductInfo({ product, searchParams, currencyCode }: ProductInfo
         if (group && option) {
             // Update URL with option code
             const params = new URLSearchParams(currentSearchParams);
+            params.delete('variant');
             params.set(group.code, option.code);
             router.push(`${pathname}?${params.toString()}`, { scroll: false });
         }
@@ -191,22 +236,30 @@ export function ProductInfo({ product, searchParams, currencyCode }: ProductInfo
                                 value={selectedOptions[group.id] || ''}
                                 onValueChange={(value) => handleOptionChange(group.id, value)}
                             >
-                                <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
-                                    {group.options.map((option) => (
-                                        <div key={option.id}>
-                                            <RadioGroupItem
-                                                value={option.id}
-                                                id={option.id}
-                                                className="peer sr-only"
-                                            />
-                                            <Label
-                                                htmlFor={option.id}
-                                                className="flex items-center justify-center rounded-lg border-2 border-muted bg-popover px-4 py-3 text-sm font-medium hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:ring-2 peer-data-[state=checked]:ring-primary/20 peer-data-[state=checked]:bg-primary/5 cursor-pointer transition-all"
-                                            >
-                                                {option.name}
-                                            </Label>
-                                        </div>
-                                    ))}
+                                <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 p-1">
+                                    {group.options.map((option) => {
+                                        const isSelected = selectedOptions[group.id] === option.id;
+                                        return (
+                                            <div key={option.id}>
+                                                <RadioGroupItem
+                                                    value={option.id}
+                                                    id={option.id}
+                                                    className="peer sr-only"
+                                                />
+                                                <Label
+                                                    htmlFor={option.id}
+                                                    className={cn(
+                                                        'flex items-center justify-center rounded-lg border px-4 py-3 text-sm font-medium cursor-pointer transition-all',
+                                                        isSelected
+                                                            ? 'border-muted-foreground/40 bg-accent/50 text-foreground ring-2 ring-muted-foreground/25'
+                                                            : 'border-muted bg-popover hover:bg-accent hover:text-accent-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring/50'
+                                                    )}
+                                                >
+                                                    {option.name}
+                                                </Label>
+                                            </div>
+                                        );
+                                    })}
                                 </div>
                             </RadioGroup>
                         </div>

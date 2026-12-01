@@ -137,6 +137,12 @@ export default async function ProductDetailPage({ params, searchParams }: PagePr
         }
     }
 
+    if (!selectedVariant && typeof searchParamsResolved.variant === 'string') {
+        selectedVariant = product.variants.find(
+            (variant) => variant.id === searchParamsResolved.variant
+        ) ?? null;
+    }
+
     // Determine the images to display
     let displayAssets = product.assets || [];
     if (selectedVariant) {
@@ -152,10 +158,9 @@ export default async function ProductDetailPage({ params, searchParams }: PagePr
             }
         });
 
-        // Prepend variant specific assets to the product assets, avoiding duplicates
+        // Show only variant-specific assets when available (without product assets)
         if (specificAssets.length > 0) {
-            const uniqueProductAssets = displayAssets.filter(pa => !specificAssets.find(sa => sa.id === pa.id));
-            displayAssets = [...specificAssets, ...uniqueProductAssets];
+            displayAssets = specificAssets;
         }
     }
 
@@ -185,14 +190,14 @@ export default async function ProductDetailPage({ params, searchParams }: PagePr
                     </BreadcrumbList>
                 </Breadcrumb>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
                     {/* Left Column: Image Carousel */}
-                    <div className="lg:sticky lg:top-20 lg:self-start">
-                        <ProductImageCarousel key={displayAssets[0]?.id || 'empty'} images={displayAssets} />
+                    <div className="lg:col-span-5 lg:sticky lg:top-20 lg:self-start">
+                        <ProductImageCarousel key={selectedVariant?.id || displayAssets[0]?.id || 'empty'} images={displayAssets} />
                     </div>
 
                     {/* Right Column: Product Info */}
-                    <div>
+                    <div className="lg:col-span-7">
                         <ProductInfo product={product} searchParams={searchParamsResolved} currencyCode={currencyCode} />
                     </div>
                 </div>

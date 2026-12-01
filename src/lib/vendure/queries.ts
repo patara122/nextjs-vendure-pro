@@ -43,6 +43,58 @@ export const SearchProductsQuery = graphql(`
     }
 `, [ProductCardFragment]);
 
+export const SearchSuggestionsQuery = graphql(`
+    query SearchSuggestions($input: SearchInput!) {
+        search(input: $input) {
+            totalItems
+            items {
+                productId
+                productName
+                productVariantId
+                productVariantName
+                sku
+                slug
+                productAsset {
+                    id
+                    preview
+                }
+                productVariantAsset {
+                    id
+                    preview
+                }
+                priceWithTax {
+                    __typename
+                    ... on PriceRange {
+                        min
+                        max
+                    }
+                    ... on SinglePrice {
+                        value
+                    }
+                }
+                currencyCode
+            }
+        }
+    }
+`);
+
+export const GetProductVariantOptionsQuery = graphql(`
+    query GetProductVariantOptions($ids: [String!]!) {
+        products(options: { filter: { id: { in: $ids } }, take: 5 }) {
+            items {
+                id
+                variants {
+                    id
+                    options {
+                        id
+                        name
+                    }
+                }
+            }
+        }
+    }
+`);
+
 export const GetProductDetailQuery = graphql(`
     query GetProductDetail($slug: String!) {
         product(slug: $slug) {

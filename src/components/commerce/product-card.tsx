@@ -5,12 +5,14 @@ import { Price } from '@/components/commerce/price';
 import { Suspense } from "react";
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
+import { cn } from '@/lib/utils';
 
 interface ProductCardProps {
     product: FragmentOf<typeof ProductCardFragment>;
+    compact?: boolean;
 }
 
-export function ProductCard({ product: productProp }: ProductCardProps) {
+export function ProductCard({ product: productProp, compact = false }: ProductCardProps) {
     const t = useTranslations('Product');
     const product = readFragment(ProductCardFragment, productProp);
 
@@ -26,7 +28,11 @@ export function ProductCard({ product: productProp }: ProductCardProps) {
                         alt={product.productName}
                         fill
                         className="object-cover group-hover:scale-105 group-hover:opacity-90 transition-all duration-500"
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        sizes={
+                            compact
+                                ? '(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 18vw'
+                                : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
+                        }
                     />
                 ) : (
                     <div className="w-full h-full flex items-center justify-center text-muted-foreground">
@@ -34,12 +40,17 @@ export function ProductCard({ product: productProp }: ProductCardProps) {
                     </div>
                 )}
             </div>
-            <div className="p-4 space-y-2">
-                <h3 className="font-medium leading-snug line-clamp-3 group-hover:text-primary transition-colors">
+            <div className={cn(compact ? 'p-3 space-y-1.5' : 'p-4 space-y-2')}>
+                <h3
+                    className={cn(
+                        'font-medium leading-snug group-hover:text-primary transition-colors',
+                        compact ? 'text-sm line-clamp-2' : 'line-clamp-3'
+                    )}
+                >
                     {product.productName}
                 </h3>
-                <Suspense fallback={<div className="h-8 w-36 rounded bg-muted"></div>}>
-                    <p className="text-lg font-bold tracking-tight">
+                <Suspense fallback={<div className={cn(compact ? 'h-6 w-24' : 'h-8 w-36', 'rounded bg-muted')}></div>}>
+                    <p className={cn('font-bold tracking-tight', compact ? 'text-base' : 'text-lg')}>
                         {product.priceWithTax.__typename === 'PriceRange' ? (
                             product.priceWithTax.min !== product.priceWithTax.max ? (
                                 <>

@@ -278,7 +278,11 @@
         "resultsFor": "ผลการค้นหาสำหรับ \"{query}\"",
         "resultsTitle": "ผลการค้นหาสำหรับ \"{query}\"",
         "metaDescription": "ค้นหาสินค้าที่ตรงกับ \"{query}\" ที่ {siteName}",
-        "metaCatalogDescription": "ค้นหาแคตตาล็อกสินค้าของเราที่ {siteName}"
+        "metaCatalogDescription": "ค้นหาแคตตาล็อกสินค้าของเราที่ {siteName}",
+        "showAll": "ดูทั้งหมด",
+        "showAllCount": "ดูทั้งหมด ({count})",
+        "noResults": "ไม่พบสินค้า",
+        "searching": "กำลังค้นหา..."
     },
     "Verify": {
         "invalidLink": "ลิงก์ยืนยันไม่ถูกต้อง",

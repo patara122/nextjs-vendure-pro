@@ -3,19 +3,21 @@ import { Skeleton } from '@/components/ui/skeleton';
 export default function ProductLoading() {
     return (
         <div className="container mx-auto px-4 py-8 mt-16">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
                 {/* Left Column: Image Carousel Skeleton */}
-                <div className="lg:sticky lg:top-20 lg:self-start">
-                    <Skeleton className="aspect-square w-full rounded-lg" />
-                    <div className="flex gap-2 mt-4">
-                        {Array.from({ length: 4 }).map((_, i) => (
-                            <Skeleton key={i} className="h-16 w-16 rounded-md" />
-                        ))}
+                <div className="lg:col-span-5 lg:sticky lg:top-20 lg:self-start">
+                    <div className="max-w-lg mx-auto">
+                        <Skeleton className="aspect-square w-full rounded-lg" />
+                        <div className="flex gap-2 mt-4">
+                            {Array.from({ length: 4 }).map((_, i) => (
+                                <Skeleton key={i} className="h-16 w-16 rounded-md" />
+                            ))}
+                        </div>
                     </div>
                 </div>
 
                 {/* Right Column: Product Info Skeleton */}
-                <div className="space-y-6">
+                <div className="lg:col-span-7 space-y-6">
                     {/* Product Title */}
                     <div>
                         <Skeleton className="h-9 w-3/4" />

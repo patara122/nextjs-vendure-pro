@@ -16,7 +16,7 @@ export function Navbar() {
     return (
         <header className="fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-md bg-background/80">
             <div className="container mx-auto px-4">
-                <div className="flex items-center justify-between h-16">
+                <div className="flex items-center justify-between h-16 gap-4 lg:grid lg:grid-cols-[minmax(max-content,1fr)_minmax(16rem,32rem)_minmax(max-content,1fr)] xl:grid-cols-[minmax(max-content,1fr)_minmax(20rem,40rem)_minmax(max-content,1fr)] lg:gap-6">
                     <div className="flex items-center gap-8">
                         <Suspense>
                             <MobileNavWrapper />
@@ -30,12 +30,12 @@ export function Navbar() {
                             </Suspense>
                         </nav>
                     </div>
-                    <div className="flex items-center gap-4">
-                        <div className="hidden lg:flex">
-                            <Suspense fallback={<SearchInputSkeleton />}>
-                                <SearchInput />
-                            </Suspense>
-                        </div>
+                    <div className="hidden lg:flex w-full justify-center">
+                        <Suspense fallback={<SearchInputSkeleton />}>
+                            <SearchInput />
+                        </Suspense>
+                    </div>
+                    <div className="flex items-center gap-4 lg:justify-self-end">
                         <Suspense>
                             <LanguagePicker />
                         </Suspense>

@@ -1,9 +1,9 @@
 'use client';
 
-import {useState} from 'react';
+import { useState } from 'react';
 import { Link } from '@/i18n/navigation';
-import {Menu, ShoppingBag, User, Package, MapPin} from 'lucide-react';
-import {Button} from '@/components/ui/button';
+import { Menu, ShoppingBag } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import {
     Sheet,
     SheetTrigger,
@@ -12,7 +12,7 @@ import {
     SheetTitle,
     SheetClose,
 } from '@/components/ui/sheet';
-import {useTranslations} from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 interface Collection {
     id: string;
@@ -24,7 +24,7 @@ interface MobileNavProps {
     collections: Collection[];
 }
 
-export function MobileNav({collections}: MobileNavProps) {
+export function MobileNav({ collections }: MobileNavProps) {
     const t = useTranslations('Navigation');
     const [open, setOpen] = useState(false);
     const handleLinkClick = () => {
@@ -88,7 +88,7 @@ export function MobileNav({collections}: MobileNavProps) {
                     )}
 
                     {/* Account links */}
-                    <div>
+                    {/* <div>
                         <p className="px-3 mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                             {t('account')}
                         </p>
@@ -133,7 +133,7 @@ export function MobileNav({collections}: MobileNavProps) {
                                 {t('addresses')}
                             </SheetClose>
                         </nav>
-                    </div>
+                    </div> */}
                 </div>
             </SheetContent>
         </Sheet>
